@@ -1,0 +1,123 @@
+; Checksum de Internet (RFC 1071) - variante local - salida = complemento a uno
+; Entrada:  ACC+W1,W2,...  (16 bits por palabra, binario). Estado inicial: 0
+; Para dos palabras:  A+B
+
+0 0 0 r 0
+0 1 1 r 0
+0 , , l L0
+0 + + l L0
+0 _ _ l solo
+
+solo 0 1 l solo
+solo 1 0 l solo
+solo _ _ r halt
+
+L0 x x l L0
+L0 0 x r G00
+L0 1 x r G01
+L0 _ _ r E0
+
+G00 x x r G00
+G00 , , r H00
+G00 + + r H00
+
+H00 0 0 r H00
+H00 1 1 r H00
+H00 x x l A00
+H00 y y l A00
+H00 , , l A00
+H00 _ _ l A00
+
+A00 0 x l B0
+A00 1 y l B0
+
+G01 x x r G01
+G01 , , r H01
+G01 + + r H01
+
+H01 0 0 r H01
+H01 1 1 r H01
+H01 x x l A01
+H01 y y l A01
+H01 , , l A01
+H01 _ _ l A01
+
+A01 0 y l B0
+A01 1 x l B1
+
+B0 0 0 l B0
+B0 1 1 l B0
+B0 , , l L0
+B0 + + l L0
+
+E0 x _ r E0
+E0 , _ r T0
+E0 + _ r T0
+
+T0 x x r T0
+T0 y y r T0
+T0 , , l N0
+T0 _ _ l F0
+
+L1 x x l L1
+L1 0 x r G10
+L1 1 x r G11
+L1 _ _ r E1
+
+G10 x x r G10
+G10 , , r H10
+G10 + + r H10
+
+H10 0 0 r H10
+H10 1 1 r H10
+H10 x x l A10
+H10 y y l A10
+H10 , , l A10
+H10 _ _ l A10
+
+A10 0 y l B0
+A10 1 x l B1
+
+G11 x x r G11
+G11 , , r H11
+G11 + + r H11
+
+H11 0 0 r H11
+H11 1 1 r H11
+H11 x x l A11
+H11 y y l A11
+H11 , , l A11
+H11 _ _ l A11
+
+A11 0 x l B1
+A11 1 y l B1
+
+B1 0 0 l B1
+B1 1 1 l B1
+B1 , , l L1
+B1 + + l L1
+
+E1 x _ r E1
+E1 , _ r T1
+E1 + _ r T1
+
+T1 x x r T1
+T1 y y r T1
+T1 , , l N1
+T1 _ _ l F1
+
+N0 x 0 l N0
+N0 y 1 l N0
+N0 _ _ r 0
+
+N1 y 0 l N1
+N1 x 1 l N0
+N1 _ _ r 0
+
+F0 x 1 l F0
+F0 y 0 l F0
+F0 _ _ r halt
+
+F1 y 1 l F1
+F1 x 0 l F0
+F1 _ _ r halt
