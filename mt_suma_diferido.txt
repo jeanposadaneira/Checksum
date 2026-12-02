@@ -1,0 +1,135 @@
+; Checksum de Internet (RFC 1071) - variante diferido - salida = suma plegada
+; Entrada:  ACC+W1,W2,...  (16 bits por palabra, binario). Estado inicial: 0
+; Para dos palabras:  A+B
+
+0 0 0 r 0
+0 1 1 r 0
+0 + + r 0
+0 , , r 0
+0 x x r 0
+0 y y r 0
+0 # # r 0
+0 _ _ l rd0
+
+rd0 0 _ l go00
+rd0 1 _ l go01
+rd0 , _ l eac0
+rd0 + + l dnf0
+
+eac0 0 0 l eac0
+eac0 1 1 l eac0
+eac0 , , l eac0
+eac0 + + l dn0
+
+go00 0 0 l go00
+go00 1 1 l go00
+go00 , , l go00
+go00 + + l fa00
+
+fa00 x x l fa00
+fa00 y y l fa00
+fa00 0 x r 0
+fa00 1 y r 0
+
+go01 0 0 l go01
+go01 1 1 l go01
+go01 , , l go01
+go01 + + l fa01
+
+fa01 x x l fa01
+fa01 y y l fa01
+fa01 0 y r 0
+fa01 1 x r ret1
+
+ret1 0 0 r ret1
+ret1 1 1 r ret1
+ret1 + + r ret1
+ret1 , , r ret1
+ret1 x x r ret1
+ret1 y y r ret1
+ret1 # # r ret1
+ret1 _ _ l rd1
+
+rd1 0 _ l go10
+rd1 1 _ l go11
+rd1 , _ l eac1
+rd1 + + l dnf1
+
+eac1 0 0 l eac1
+eac1 1 1 l eac1
+eac1 , , l eac1
+eac1 + + l dn1
+
+go10 0 0 l go10
+go10 1 1 l go10
+go10 , , l go10
+go10 + + l fa10
+
+fa10 x x l fa10
+fa10 y y l fa10
+fa10 0 y r 0
+fa10 1 x r ret1
+
+go11 0 0 l go11
+go11 1 1 l go11
+go11 , , l go11
+go11 + + l fa11
+
+fa11 x x l fa11
+fa11 y y l fa11
+fa11 0 x r ret1
+fa11 1 y r ret1
+
+dn0 x 0 l dn0
+dn0 y 1 l dn0
+dn0 _ _ r 0
+dn0 # # r 0
+dnf0 x 0 l dnf0
+dnf0 y 1 l dnf0
+dnf0 _ _ r f0
+dnf0 # # r f0
+dn1 x 0 l dn1
+dn1 y 1 l dn1
+dn1 _ # r 0
+dn1 # # l mkdn
+dnf1 x 0 l dnf1
+dnf1 y 1 l dnf1
+dnf1 _ # r f0
+dnf1 # # l mkdnf
+
+mkdn # # l mkdn
+mkdn _ # r 0
+mkdnf # # l mkdnf
+mkdnf _ # r f0
+
+f0 0 0 l f0
+f0 1 1 l f0
+f0 # # l f0
+f0 _ _ r f1
+
+f1 # _ r fr
+f1 0 0 r cm
+f1 1 1 r cm
+
+cm 0 0 r cm
+cm 1 1 r cm
+cm + _ r halt
+
+fr 0 0 r fr
+fr 1 1 r fr
+fr # # r fr
+fr + + l fi
+
+fi 1 0 l fi
+fi 0 1 l fb
+fi # # r fw
+fi _ _ r fw
+
+fw 0 0 r fw
+fw + + l fw2
+fw2 0 1 l fb
+
+fb 0 0 l fb
+fb 1 1 l fb
+fb # # l fb
+fb _ _ r f1
